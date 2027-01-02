@@ -1,223 +1,45 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YONO JOKER | Telegram Channel</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Landing Page</title>
 
-<style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: 12px;
-  font-family: Arial, sans-serif;
-  color: white;
-  background: radial-gradient(circle at top, #4a103f, #13091e 48%, #050509);
-}
-.page {
-  width: min(100%, 420px);
-  text-align: center;
-  padding: clamp(14px, 3vh, 26px);
-  border: 1px solid #80552d;
-  border-radius: 24px;
-  background: linear-gradient(160deg, #211329, #0c0b12);
-  box-shadow: 0 0 28px #8e1c6d35;
-}
-.logo {
-  width: clamp(80px, 17dvh, 150px);
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid #ffd15c;
-  box-shadow: 0 0 18px #ffb70055;
-}
-h1 {
-  margin: 8px 0 4px;
-  font-size: clamp(25px, 6.5vw, 36px);
-  color: #ffd45c;
-  letter-spacing: 1px;
-}
-.subscribers {
-  font-size: 14px;
-  color: #d5cce0;
-  margin-bottom: 14px;
-}
-.join {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  padding: 15px 10px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #29b9ff, #0876e7);
-  color: white;
-  font-weight: 800;
-  font-size: 19px;
-  text-decoration: none;
-  box-shadow: 0 5px 20px #0088ff55;
-}
-.join svg {
-  width: 23px;
-  height: 23px;
-  fill: white;
-}
-.timer {
-  margin: 8px 0;
-  font-size: 12px;
-  color: #bcb3c9;
-}
-.activity {
-  margin: 10px 0 14px;
-  padding: 10px 6px;
-  background: #ffffff09;
-  border: 1px solid #ffffff18;
-  border-radius: 10px;
-  font-size: 13px;
-}
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #f9bd46;
-  margin-right: 5px;
-}
-.features-title {
-  margin: 0 0 9px;
-  color: #ffd45c;
-  font-size: 16px;
-  font-weight: 700;
-}
-.features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.feature {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 12px 5px;
-  background: linear-gradient(145deg, #302038, #1b1425);
-  border: 1px solid #664465;
-  border-radius: 11px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.feature:last-child {
-  grid-column: 1 / -1;
-}
-.footer {
-  margin-top: 12px;
-  color: #aaa0b5;
-  font-size: 11px;
-}
-@media (max-height: 650px) {
-  .page { padding: 12px; }
-  .feature { padding: 8px 4px; }
-  .subscribers { margin-bottom: 8px; }
-  .activity { margin: 6px 0 8px; padding: 7px; }
-  .footer { margin-top: 8px; }
-}
-</style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000000;
+        }
+
+        .photo-container {
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 3 / 4;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
 </head>
 
 <body>
-<main class="page">
-  <img id="logo" class="logo" alt="YONO JOKER logo">
 
-  <h1>YONO JOKER</h1>
-  <div class="subscribers" id="subscribers"></div>
+    <div class="photo-container">
+        <img src="https://i.ibb.co/QvQmYd7L/IMG-20261226-155812.jpg" alt="Landing Page Photo">
+    </div>
 
-  <a class="join" id="joinButton" href="#">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M21.8 3.4 2.9 10.7c-1.3.5-1.3 1.3-.2 1.7l4.9 1.5 1.9 5.8c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.9-.9L23 4.6c.3-1.4-.5-1.9-1.2-1.2ZM9 13.6l10.8-6.8c.5-.3.9-.1.5.3l-8.9 8.1-.4 3.8-2-5.4Z"/>
-    </svg>
-    JOIN TELEGRAM
-  </a>
-
-  <div class="timer" id="timer" aria-live="polite"></div>
-
-  <div class="activity">
-    <span class="dot"></span>
-    <span id="activity"></span>
-  </div>
-
-  <h2 class="features-title">Channel Features</h2>
-
-  <section class="features">
-    <div class="feature">📱 Latest Yono Apps</div>
-    <div class="feature">🎮 Latest Diwa Games</div>
-    <div class="feature">🎟️ Daily Promocodes</div>
-    <div class="feature">🎁 Daily Free Bonus</div>
-    <div class="feature">💡 All Earning Apps &amp; Tips</div>
-  </section>
-
-  <footer class="footer">18+ · Play responsibly</footer>
-</main>
-
-<script>
-// ===== ONLY EDIT THESE SETTINGS =====
-const CONFIG = {
-  logo: "https://i.ibb.co/VWV2sjgj/file-00000000665c9211a1c567932fb7d1f6.png",
-  telegram: "https://t.me/+vVYDKbqfTxU1OWJl",
-  subscriberCount: "10K",
-  recentJoins: "284",
-  demoCounts: true,
-  autoRedirect: true,
-  redirectSeconds: 5
-};
-// ====================================
-
-document.getElementById("logo").src = CONFIG.logo;
-
-const joinButton = document.getElementById("joinButton");
-const timer = document.getElementById("timer");
-
-joinButton.href = CONFIG.telegram;
-
-document.getElementById("subscribers").textContent =
-  CONFIG.subscriberCount + " Subscribers" +
-  (CONFIG.demoCounts ? " " : "");
-
-document.getElementById("activity").textContent =
-  CONFIG.recentJoins + " recent joins" +
-  (CONFIG.demoCounts ? " " : "");
-
-let interval;
-let remaining = CONFIG.redirectSeconds;
-
-function redirect() {
-  clearInterval(interval);
-  window.location.href = CONFIG.telegram;
-}
-
-joinButton.addEventListener("click", () => {
-  clearInterval(interval);
-});
-
-if (CONFIG.autoRedirect) {
-  timer.textContent = "Opening Telegram in " + remaining + "s";
-
-  interval = setInterval(() => {
-    remaining--;
-
-    if (remaining <= 0) {
-      timer.textContent = "Opening Telegram...";
-      redirect();
-    } else {
-      timer.textContent = "Opening Telegram in " + remaining + "s";
-    }
-  }, 1000);
-}
-</script>
 </body>
 </html>
